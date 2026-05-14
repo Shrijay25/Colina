@@ -1,0 +1,84 @@
+/* Page Layout */
+.page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Header */
+.title {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.subtitle {
+    margin-top: 0.5rem;
+    color: #5c5c5c;
+    font-size: 0.95rem;
+}
+
+/* Remove default tab borders */
+.modern-tabs .slds-tabs_default__nav {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Make tabs look modern */
+.modern-tabs .slds-tabs_default__item {
+    margin-right: 2rem;
+}
+
+.modern-tabs .slds-tabs_default__link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555;
+    padding-bottom: 0.75rem;
+}
+
+.modern-tabs .slds-is-active .slds-tabs_default__link {
+    color: #0176d3;
+}
+
+.modern-tabs .slds-is-active {
+    border-bottom: 3px solid #0176d3;
+}
+
+/* Tab Body */
+.tab-body {
+    padding-top: 1.5rem;
+}
+
+/* Content Card */
+.content-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* Scroll */
+.tab-body {
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+/* Responsive */
+
+
+    .content-card {
+        padding: 1.25rem;
+    }
+
+    .tab-body {
+        max-height: none;
+        overflow: visible;
+    }
+
+     .no-product-msg {
+    text-align: center;
+    font-size: 18px;
+    color: #808080;
+    padding: 16px;
+     font-weight: bold;
+    /* border: 1px solid #b2beb5ce; */
+    margin: 10px;
+}

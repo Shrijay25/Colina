@@ -1,0 +1,37 @@
+<apex:page showHeader="false">
+    <apex:includeLightning />
+
+    <div id="LwcId"></div>
+
+    <script>
+        var ref = new URLSearchParams(window.location.search).get('ref');
+        var page = new URLSearchParams(window.location.search).get('page');
+
+        $Lightning.use("c:ProposalForm", function() {
+
+            if (page === 'proposal') {
+
+                $Lightning.createComponent(
+                    "c:proposalFromMaster",
+                    { encodedId: ref },
+                    "LwcId"
+                );
+
+            } else if (page === 'application') {
+
+                $Lightning.createComponent(
+                    "c:informationGatheringMaster",
+                    { encodedId: ref },
+                    "LwcId"
+                );
+
+            } else {
+
+                document.getElementById("LwcId").innerHTML = 
+                    "<h2>Invalid request</h2>";
+
+            }
+
+        });
+    </script>
+</apex:page>

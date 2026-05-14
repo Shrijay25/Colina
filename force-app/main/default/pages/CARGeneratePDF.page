@@ -1,0 +1,568 @@
+<apex:page standardController="INSA__Proposal__c"
+    extensions="contractorAllriskController"
+    standardStylesheets="false"
+    showHeader="false"
+    sidebar="false"
+    applyBodyTag="false"
+    docType="html-5.0"
+    renderAs="pdf">
+<html>
+<head>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 11px; color: #3e3e3c; background: #fff; }
+</style>
+</head>
+<body>
+<div style="width:100%;font-family:Arial,sans-serif;font-size:11px;color:#3e3e3c;margin:0;padding:0;">
+
+    <!-- HEADER -->
+<table cellpadding="6" cellspacing="0" style="width:100%;border-bottom:3px solid #1b5faa;margin-bottom:12px;">
+    <tr>
+        <td style="width:30%;vertical-align:middle;">
+            <img src="{!URLFOR($Resource.CGI_logo)}" alt="CG Atlantic General" style="height:60px;"/>
+        </td>
+        <td style="width:60%;vertical-align:middle;text-align:center;">
+            <div style="font-size:18px;font-weight:bold;color:#16325c;">Contractor&apos;s Insurance</div>
+            <div style="font-size:12px;color:#444;margin-top:2px;">PROPOSAL FORM FOR INSURANCE</div>
+        </td>
+        <td style="width:20%;vertical-align:middle;text-align:right;">
+            <img src="{!URLFOR($Resource.ColinaLogo)}" alt="Colina General Insurance" style="height:50px;"/>
+        </td>
+    </tr>
+</table>
+
+    <div style="padding:10px 16px 20px;">
+
+    <!-- ═══ PART 1 ═══ -->
+    <table cellpadding="0" cellspacing="0" style="width:100%;margin-bottom:10px;">
+        <tr>
+            <td style="background:#16325c;color:#fff;font-weight:bold;font-size:10px;padding:5px 14px;white-space:nowrap;width:1%;">PART 1</td>
+            <td style="border-bottom:2px solid #1b96ff;padding-left:10px;padding-bottom:3px;">
+                <span style="color:#1b96ff;font-size:13px;font-weight:bold;">DETAILS OF THE PROPOSER (Contractor)</span>
+            </td>
+        </tr>
+    </table>
+
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:6px;">
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;width:200px;">1.&nbsp;&nbsp;a) Name</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['1']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) Mailing Address</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['2']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) Email Address</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['3']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d) Contact Numbers:</td>
+            <td>
+                <table cellpadding="2" cellspacing="0" style="width:100%;">
+                    <tr>
+                        <td style="font-size:11px;white-space:nowrap;">Home:</td>
+                        <td style="border-bottom:1px solid #aaa;width:22%;">{!responseMap['4']}</td>
+                        <td style="font-size:11px;white-space:nowrap;">&nbsp;Cellular:</td>
+                        <td style="border-bottom:1px solid #aaa;width:22%;">{!responseMap['5']}</td>
+                        <td style="font-size:11px;white-space:nowrap;">&nbsp;Fax:</td>
+                        <td style="border-bottom:1px solid #aaa;width:22%;">{!responseMap['6']}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;">Coverage Term (Months)</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['7']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;">Claims in Last 5 Years?</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['8']}</td>
+        </tr>
+        <tr style="{!IF(responseMap['9'] == '', 'display:none', '')}">
+            <td style="font-size:11px;white-space:nowrap;">Claims Details (If Yes)</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['9']}</td>
+        </tr>
+    </table>
+
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:6px;">
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;width:230px;">2.&nbsp;&nbsp;a) Years of experience in business</td>
+            <td style="border-bottom:1px solid #aaa;width:80px;">{!responseMap['11']}</td>
+            <td style="font-size:11px;white-space:nowrap;">&nbsp;&nbsp;b) Examples of recent contracts completed:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['12']}</td>
+        </tr>
+    </table>
+
+    <!-- Recent Contracts Table -->
+    <table cellpadding="4" cellspacing="0" style="width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:10px;">
+        <tr>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;width:22px;">#</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Name of Principal</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Nature of Work</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Completion Date</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Contract Price</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Location</th>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">1</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['13']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['17']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['21']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['25']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['29']}</td>
+        </tr>
+        <tr style="background:#f8f8f8;">
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">2</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['14']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['18']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['22']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['26']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['30']}</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">3</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['15']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['19']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['23']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['27']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['31']}</td>
+        </tr>
+        <tr style="background:#f8f8f8;">
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">4</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['16']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['20']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['24']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['28']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['32']}</td>
+        </tr>
+    </table>
+
+    <!-- Q3 Contractor Type -->
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:4px;">
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;width:190px;">3.&nbsp;&nbsp;a) Specify if you are the</td>
+            <td style="border-bottom:1px solid #aaa;width:130px;">{!responseMap['33']}</td>
+            <td style="font-size:11px;white-space:nowrap;">&nbsp;&nbsp;If Subcontractor, name of Main Contractor:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['34']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) Specify if you are a</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['35']}</td>
+            <td style="font-size:11px;white-space:nowrap;">&nbsp;&nbsp;If Specialist, state your specialisation:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['36']}</td>
+        </tr>
+    </table>
+
+    <!-- Q4 Info Box -->
+    <div style="background:#f3f3f3;border:1px solid #dddbda;border-radius:3px;padding:8px 12px;margin:8px 0 6px;font-size:11px;line-height:1.6;">
+        4.&nbsp;&nbsp;In the box below, provide particulars of all claims made against you in the last five years for loss or damage on contract sites on which you have been working or claims made against you for personal injury or damage to property by employees or third parties:
+    </div>
+
+    <!-- Claims Table -->
+    <table cellpadding="4" cellspacing="0" style="width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:10px;">
+        <tr>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;width:22px;">#</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Date</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Nature of Claim</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Amount</th>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">1</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['37']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['41']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['45']}</td>
+        </tr>
+        <tr style="background:#f8f8f8;">
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">2</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['38']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['42']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['46']}</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">3</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['39']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['43']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['47']}</td>
+        </tr>
+        <tr style="background:#f8f8f8;">
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">4</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['40']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['44']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['48']}</td>
+        </tr>
+    </table>
+
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:6px;">
+        <tr>
+            <td style="font-size:11px;">Has any Insurer at any time declined to insure you or the Contractor for Contractor&apos;s, Public or Employer&apos;s Liability Insurance?</td>
+            <td style="border-bottom:1px solid #aaa;width:50px;">{!responseMap['49']}</td>
+        </tr>
+        <tr style="{!IF(responseMap['50'] == '', 'display:none', '')}">
+            <td style="font-size:11px;">Details (If Yes):</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['50']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">What other insurance do you have with CG Atlantic General?</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['51']}</td>
+        </tr>
+    </table>
+
+    <!-- ═══ PART 2 ═══ -->
+    <table cellpadding="0" cellspacing="0" style="width:100%;margin:14px 0 10px;">
+        <tr>
+            <td style="background:#16325c;color:#fff;font-weight:bold;font-size:10px;padding:5px 14px;white-space:nowrap;width:1%;">PART 2</td>
+            <td style="border-bottom:2px solid #1b96ff;padding-left:10px;padding-bottom:3px;">
+                <span style="color:#1b96ff;font-size:13px;font-weight:bold;">DETAILS OF THE CONTRACT TO BE INSURED</span>
+            </td>
+        </tr>
+    </table>
+
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:6px;">
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;width:240px;">1.&nbsp;&nbsp;Location/Address of the Contract Work</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['52']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;" colspan="2">2.&nbsp;&nbsp;Contract details:</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a) New Build or Alteration:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['53']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b) Name of Mortgagee/Lending Institution:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['54']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c) Type of property:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['55']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e) Construction materials:</td>
+            <td>
+                <table cellpadding="2" cellspacing="0" style="width:100%;">
+                    <tr>
+                        <td style="font-size:11px;white-space:nowrap;">Walls:</td>
+                        <td style="border-bottom:1px solid #aaa;width:35%;">{!responseMap['56']}</td>
+                        <td style="font-size:11px;white-space:nowrap;">&nbsp;Roof:</td>
+                        <td style="border-bottom:1px solid #aaa;width:35%;">{!responseMap['57']}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f) Number of storeys:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['58']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;g) Contract Price $</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['59']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;h) Contract Conditions Form Used:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['60']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i) Construction Period From:</td>
+            <td>
+                <table cellpadding="2" cellspacing="0" style="width:100%;">
+                    <tr>
+                        <td style="border-bottom:1px solid #aaa;width:40%;">{!responseMap['61']}</td>
+                        <td style="font-size:11px;white-space:nowrap;">&nbsp;To:</td>
+                        <td style="border-bottom:1px solid #aaa;">{!responseMap['62']}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii) Maintenance Period From:</td>
+            <td>
+                <table cellpadding="2" cellspacing="0" style="width:100%;">
+                    <tr>
+                        <td style="border-bottom:1px solid #aaa;width:40%;">{!responseMap['63']}</td>
+                        <td style="font-size:11px;white-space:nowrap;">&nbsp;To:</td>
+                        <td style="border-bottom:1px solid #aaa;">{!responseMap['64']}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- ═══ PART 3 ═══ -->
+    <table cellpadding="0" cellspacing="0" style="width:100%;margin:14px 0 10px;">
+        <tr>
+            <td style="background:#16325c;color:#fff;font-weight:bold;font-size:10px;padding:5px 14px;white-space:nowrap;width:1%;">PART 3</td>
+            <td style="border-bottom:2px solid #1b96ff;padding-left:10px;padding-bottom:3px;">
+                <span style="color:#1b96ff;font-size:13px;font-weight:bold;">DETAILS OF THE INSURANCE REQUIRED</span>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Item 1 -->
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:4px;">
+        <tr>
+            <td style="font-size:11px;width:260px;"><strong>Item 1.</strong>&nbsp;&nbsp;Contract works &mdash; Sum Insured</td>
+            <td style="border-bottom:1px solid #aaa;">$ {!responseMap['65']}</td>
+        </tr>
+    </table>
+    <div style="background:#f3f3f3;border:1px solid #dddbda;border-radius:3px;padding:6px 12px;margin:4px 0 8px;font-size:11px;line-height:1.5;">
+        <strong>Section I</strong> &ndash; Defined as permanent and temporary works including material and all other objects intended for incorporation in the Works supplied by or for the Insured whilst on the insured Contract Site(s) in connection with the insured contract(s).
+    </div>
+
+    <!-- Item 2a -->
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:4px;">
+        <tr>
+            <td style="font-size:11px;width:260px;"><strong>Item 2a.</strong>&nbsp;&nbsp;Temporary Building Equipment &mdash; Sum Insured</td>
+            <td style="border-bottom:1px solid #aaa;">$ {!responseMap['66']}</td>
+        </tr>
+    </table>
+    <div style="background:#f3f3f3;border:1px solid #dddbda;border-radius:3px;padding:6px 12px;margin:4px 0 8px;font-size:11px;line-height:1.5;">
+        <strong>Section II</strong> &ndash; Defined as temporary buildings, tools, equipment, scaffolding and constructional plant excluding Mechanically Propelled Plant, trailers and accessories which are the property of the Insured whilst on the insured Contract Site(s). Limit any one item $75,000.
+    </div>
+
+    <!-- Item 2b -->
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:4px;">
+        <tr>
+            <td style="font-size:11px;width:260px;"><strong>Item 2b.</strong>&nbsp;&nbsp;Mechanically Propelled Plant &mdash; Sum Insured</td>
+            <td style="border-bottom:1px solid #aaa;">$ {!responseMap['67']}</td>
+        </tr>
+    </table>
+    <div style="background:#f3f3f3;border:1px solid #dddbda;border-radius:3px;padding:6px 12px;margin:4px 0 6px;font-size:11px;line-height:1.6;">
+        Defined as all mechanically propelled vehicles and trailers as shown in the Schedule and their accessories whilst on the insured Contract Site(s) during the Period of Insurance, excluding:<br/>
+        &nbsp;&nbsp;a.&nbsp;&nbsp;any vehicles registered and/or insured for road use or used in circumstances where compulsory motor insurance is necessary;<br/>
+        &nbsp;&nbsp;b.&nbsp;&nbsp;any items not designed for use as a tool of trade;<br/>
+        &nbsp;&nbsp;c.&nbsp;&nbsp;any vehicle which is otherwise insured;<br/>
+        &nbsp;&nbsp;d.&nbsp;&nbsp;any waterborne vessel;<br/>
+        &nbsp;&nbsp;e.&nbsp;&nbsp;any item not specified in the Schedule;<br/>
+        &nbsp;&nbsp;f.&nbsp;&nbsp;damage to tyres unless the vehicle incurs Damage at the same time.
+    </div>
+    <div style="background:#f2f2f2;border:1px solid #dddbda;padding:4px 10px;margin-bottom:4px;font-size:11px;">
+        Limit any one vehicle or trailer (including accessories) $75,000.
+    </div>
+    <div style="background:#f2f2f2;border:1px solid #dddbda;padding:4px 10px;margin-bottom:4px;font-size:11px;">
+        List details of each vehicle and trailer to be insured:
+    </div>
+
+    <!-- Vehicles Table -->
+    <table cellpadding="4" cellspacing="0" style="width:100%;border-collapse:collapse;margin:4px 0 10px;font-size:10px;">
+        <tr>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;width:22px;">#</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Make</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Vehicle Model/Type/Use</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Vehicle Age</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Vehicle Capacity</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Registration/Serial</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Insured Value</th>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">1</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['68']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['71']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['74']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['77']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['80']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['83']}</td>
+        </tr>
+        <tr style="background:#f8f8f8;">
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">2</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['69']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['72']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['75']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['78']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['81']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['84']}</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">3</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['70']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['73']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['76']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['79']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['82']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['85']}</td>
+        </tr>
+    </table>
+
+    <!-- Property in Proposer Custody -->
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:4px;">
+        <tr>
+            <td style="font-size:11px;width:260px;">Property in Proposer Custody or Control &mdash; Sum Insured</td>
+            <td style="border-bottom:1px solid #aaa;">$ {!responseMap['86']}</td>
+        </tr>
+    </table>
+    <div style="background:#f3f3f3;border:1px solid #dddbda;border-radius:3px;padding:6px 12px;margin:4px 0 4px;font-size:11px;line-height:1.6;">
+        Defined as the structure, fixtures, fittings and contents of the building or portion of the building shown in the Schedule:<br/>
+        &nbsp;&nbsp;a.&nbsp;&nbsp;other than construction/erection equipment, plant or machinery;<br/>
+        &nbsp;&nbsp;b.&nbsp;&nbsp;which is located on or adjacent to the insured Contract Site(s);<br/>
+        &nbsp;&nbsp;c.&nbsp;&nbsp;and held in the care, custody or control of the Principal(s) or the Insured;<br/>
+        &nbsp;&nbsp;d.&nbsp;&nbsp;the extension or alteration of which forms the subject matter insured by this Policy.
+    </div>
+    <div style="background:#f3f3f3;border:1px solid #dddbda;border-radius:3px;padding:6px 12px;margin:4px 0 8px;font-size:11px;line-height:1.5;">
+        The insurance on this property is limited to Damage resulting from an accident arising directly out of any construction, erection or testing which forms part of the performance of the insured contract(s) and excludes any part of the property which is being worked upon.
+    </div>
+
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:6px;">
+        <tr>
+            <td style="font-size:11px;width:260px;">Exact Building or Portion to be Insured</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['87']}</td>
+        </tr>
+    </table>
+
+    <!-- Supplementary Insurances -->
+    <div style="font-size:11px;font-weight:bold;margin:6px 0 4px;">
+        Supplementary Insurances: <span style="font-weight:normal;">If you wish to insure the following, please indicate by inserting the value.</span>
+    </div>
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:6px;">
+        <tr>
+            <td style="font-size:11px;width:260px;">(a) Materials in transit</td>
+            <td style="border-bottom:1px solid #aaa;">$ {!responseMap['88']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">(b) Materials in off-site storage</td>
+            <td style="border-bottom:1px solid #aaa;">$ {!responseMap['89']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">(c) Address of off-site storage</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['90']}</td>
+        </tr>
+    </table>
+
+    <!-- Individual items > $75,000 -->
+    <div style="background:#f2f2f2;border:1px solid #dddbda;padding:4px 10px;margin-bottom:4px;font-size:11px;">
+        Specify any individual items to be insured under Section I and included above which are valued at more than $75,000.
+    </div>
+    <table cellpadding="4" cellspacing="0" style="width:100%;border-collapse:collapse;margin:4px 0 14px;font-size:10px;">
+        <tr>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;width:22px;">#</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Description</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Serial Number</th>
+            <th style="background:#16325c;color:#fff;font-weight:bold;padding:5px 6px;border:1px solid #1b4f8a;">Insured Value</th>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">1</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['91']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['94']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['97']}</td>
+        </tr>
+        <tr style="background:#f8f8f8;">
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">2</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['92']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['95']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['98']}</td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #dddbda;padding:3px 5px;text-align:center;">3</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['93']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">{!responseMap['96']}</td>
+            <td style="border:1px solid #dddbda;padding:3px 5px;">$ {!responseMap['99']}</td>
+        </tr>
+    </table>
+
+    <!-- ═══ PART 4 ═══ -->
+    <table cellpadding="0" cellspacing="0" style="width:100%;margin:14px 0 10px;">
+        <tr>
+            <td style="background:#16325c;color:#fff;font-weight:bold;font-size:10px;padding:5px 14px;white-space:nowrap;width:1%;">PART 4</td>
+            <td style="border-bottom:2px solid #1b96ff;padding-left:10px;padding-bottom:3px;">
+                <span style="color:#1b96ff;font-size:13px;font-weight:bold;">CONTRACT SITE DETAILS</span>
+            </td>
+        </tr>
+    </table>
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:6px;">
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;width:340px;">1.&nbsp;&nbsp;Nature of Subsoil</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['100']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">2.&nbsp;&nbsp;Distance from the Sea</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['101']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">3.&nbsp;&nbsp;Height Above Sea Level</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['102']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">4.&nbsp;&nbsp;Details of any harbours, bays, canals or other water in the area including the distance therefrom</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['103']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">5.&nbsp;&nbsp;Has the area been subject to flooding in the past?</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['104']}</td>
+        </tr>
+        <tr style="{!IF(responseMap['105'] == '', 'display:none', '')}">
+            <td style="font-size:11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If Flooded - Details:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['105']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">6.&nbsp;&nbsp;Excavation Average Depth</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['106']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">7.&nbsp;&nbsp;Excavations: (B) Maximum depth <em style="font-size:10px;">(no insurance available for excavations below 2 metres)</em></td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['107']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">8.&nbsp;&nbsp;Details of any underground or overhead mains services (e.g. electric, telephone or gas)</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['108']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">9.&nbsp;&nbsp;Give details of any blasting to be carried out on or near contract site</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['109']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">10.&nbsp;Describe any special / unusual features of the contract or contract site</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['110']}</td>
+        </tr>
+        <tr>
+            <td style="font-size:11px;">11.&nbsp;Do you check and record the insurance of your subcontractors?</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['111']}</td>
+        </tr>
+    </table>
+
+    <!-- ═══ PART 5 ═══ -->
+    <table cellpadding="0" cellspacing="0" style="width:100%;margin:14px 0 10px;">
+        <tr>
+            <td style="background:#16325c;color:#fff;font-weight:bold;font-size:10px;padding:5px 14px;white-space:nowrap;width:1%;">PART 5</td>
+            <td style="border-bottom:2px solid #1b96ff;padding-left:10px;padding-bottom:3px;">
+                <span style="color:#1b96ff;font-size:13px;font-weight:bold;">DECLARATION</span>
+            </td>
+        </tr>
+    </table>
+    <div style="background:#f3f3f3;border:1px solid #dddbda;border-radius:3px;padding:8px 12px;margin:4px 0 10px;font-size:11px;line-height:1.6;">
+        I/We declare that the statements and particulars in this proposal are true and that I/We have not suppressed or misstated any material fact. I/We agree that this proposal shall be the basis of the contract between me/us and the Company and I/We hereby apply for insurance as described above. I/We undertake to notify the Company immediately if any alteration should occur in the facts set forth above before the commencement of the policy.
+    </div>
+    <table cellpadding="3" cellspacing="0" style="width:100%;margin-bottom:16px;">
+        <tr>
+            <td style="font-size:11px;white-space:nowrap;width:60px;">Date:</td>
+            <td style="border-bottom:1px solid #aaa;">{!responseMap['113']}</td>
+        </tr>
+    </table>
+
+    <!-- ═══ SIGNATURE ═══
+         KEY CHANGES:
+         1. width="300" height="100" are required — Flying Saucer (VF PDF
+            renderer) will not render an <img> without explicit dimensions.
+         2. max-width in style is kept as a safety cap for large signatures.
+         3. The src value is a clean base64 data URI built in Apex —
+            no HTTP request is made by the renderer.
+    -->
+    <div style="margin-top:12px;">
+        <div style="font-size:11px;font-weight:bold;margin-bottom:6px;">Signature:</div>
+        <apex:outputPanel rendered="{!signatureDataUri != null}" layout="none">
+            <img src="{!signatureDataUri}"
+                 alt="Signature"
+                 width="300"
+                 height="100"
+                 style="display:block;max-width:300px;border:1px solid #dddbda;border-radius:4px;"/>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!signatureDataUri == null}" layout="none">
+            <div style="font-size:11px;color:#888;font-style:italic;">No signature captured.</div>
+        </apex:outputPanel>
+    </div>
+
+    </div><!-- /padding div -->
+</div>
+</body>
+</html>
+</apex:page>

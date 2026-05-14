@@ -1,0 +1,75 @@
+<template>
+
+    <div class="page-wrapper">
+
+        <!-- Header -->
+        <!-- <div class="header">
+            <h1 class="title">Dynamic Proposal Sections</h1>
+            <p class="subtitle">Manage proposal details and required documents</p>
+        </div> -->
+
+        <!-- Tabs -->
+        <lightning-tabset variant="default" class="modern-tabs">
+
+            <!-- Proposal -->
+            <lightning-tab label="Proposal">
+
+                <div class="tab-body">
+                    <div class="content-card">
+                        <!-- <template if:true={showLobSection}>
+                            
+                            <c-contractor-all-risk-proposal
+                                rid={recordId} onsendata={handleChildData}>
+                            </c-contractor-all-risk-proposal>
+                        </template> -->
+
+                        <!-- CJ Atlantic -->
+                      <template if:true={isContractor}>
+                       <c-contractor-all-risk-proposal rid={recordId}></c-contractor-all-risk-proposal>
+                       </template>
+
+                     <!-- Indigo -->
+                    <template if:true={isTestInfo}>
+                    <c-test-info rid={recordId}></c-test-info>
+                     </template>
+
+                     <template if:true={isCarrierNotAvailable}>
+                                    <div class="slds-illustration slds-illustration_small">
+                            <div class="slds-illustration__figure">
+                                <lightning-icon icon-name="utility:info" size="large"></lightning-icon>
+                            </div>
+                   <div class="no-product-msg">
+                     Proposal Form is not available.<br>
+                     Selected records have different Carrier Name and LOB Questions. 
+                     </div>
+                     </div>
+                   </template>
+
+                    
+                      
+                    </div>
+                </div>
+
+            </lightning-tab>
+
+         
+            <!-- Document Checklist -->
+            <lightning-tab label="Upload Documents">
+
+                <div class="tab-body">
+                    <div class="content-card">
+                        <template if:true={recordId}>
+                            <c-forms-document-collector
+                                record-id={recordId} has-no-questions-parent={hasNoQuestionsParent}>
+                            </c-forms-document-collector>
+                        </template>
+                    </div>
+                </div>
+
+            </lightning-tab>
+
+        </lightning-tabset>
+
+    </div>
+
+</template>

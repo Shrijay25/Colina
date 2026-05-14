@@ -1,0 +1,645 @@
+<template>
+
+    <!-- Loading -->
+    <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+
+    <!-- Error -->
+    <template lwc:if={hasLoadError}>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+            <span class="slds-assistive-text">Error</span>
+            <lightning-icon icon-name="utility:error" alternative-text="Error" size="small"
+                class="slds-m-right_x-small">
+            </lightning-icon>
+            Failed to load the form. Please refresh the page.
+        </div>
+    </template>
+
+    <!-- Main form -->
+    <template lwc:if={showForm}>
+
+        <div data-pdf-root class="pdf-root">
+
+            <!-- Page header -->
+            <div class="slds-p-horizontal_large slds-p-vertical_medium">
+                <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+                    <div>
+                        <img src={companyLogo} alt="CG Atlantic General" style="height:130px;" />
+
+                    </div>
+                    <div class="slds-text-align_center slds-p-top_large" style="flex:1;">
+
+
+                        <div style="font-size:26px; font-weight:600;">Contractor's Insurance</div>
+                        <div style="font-size:18px; font-weight:400;">PROPOSAL FORM FOR INSURANCE</div>
+                    </div>
+                    <div class="slds-text-align_right">
+                        <div>
+                            <img src={companyLogoc} alt="Colina General Insurance" style="height:50px;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <template lwc:if={isLocked}>
+                <div class="slds-notify slds-notify_alert slds-theme_info slds-m-bottom_medium" role="status">
+                    <lightning-icon icon-name="utility:lock" alternative-text="Read only" size="small"
+                        class="slds-m-right_x-small">
+                    </lightning-icon>
+                    <p>
+                        This proposal has been <strong>Approved.</strong> The form has been locked.
+                    </p>
+                </div>
+            </template>
+
+            <lightning-card>
+                <div class="slds-card__body slds-card__body_inner">
+
+                    <template for:each={questions} for:item="q">
+
+                        <!-- ═══════════════════════════════════════════
+                             SECTION HEADER
+                        ═══════════════════════════════════════════ -->
+                        <template lwc:if={q.hasSection}>
+                            <div key={q.Id} class="slds-m-top_large slds-m-bottom_medium">
+
+                                <!-- ✅ CARFormP2Label — rendered ABOVE the PART 3 header bar -->
+                                <template lwc:if={q.labelAfter_65}>
+                                    <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                        <p class="slds-text-body_regular"
+                                            style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                            {label.carFormP2}</p>
+                                    </div>
+                                </template>
+
+                                <div class="slds-grid slds-grid_vertical-align-center">
+                                    <div
+                                        style="background:#16325c; color:#fff; font-weight:700; font-size:11px; padding:6px 18px; margin-right:12px; white-space:nowrap;">
+                                        {q.sectionPart}
+                                    </div>
+                                    <div style="flex:1; border-bottom:1px solid #1b96ff; padding-bottom:4px;">
+                                        <span style="color:#1b96ff; font-size:14px; font-weight:500;">
+                                            {q.sectionLabel}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- CARDeclaration — inside PART 5 header -->
+                                <template lwc:if={q.isPart5}>
+                                    <div class="slds-box slds-box_x-small slds-theme_shade slds-m-top_small">
+                                        <p class="slds-text-body_regular"
+                                            style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                            {label.carDeclaration}</p>
+                                    </div>
+                                </template>
+
+                            </div>
+                        </template>
+
+                        <!-- ═══════════════════════════════════════════
+                             TABLE TRIGGER BLOCK
+                        ═══════════════════════════════════════════ -->
+                        <template lwc:if={q.tableTriggerConfig}>
+
+                            <div key={q.Id} class="slds-form-element slds-m-bottom_medium">
+                                <label class="slds-form-element__label">
+                                    {q.Question_Label__c}
+                                </label>
+                                <div class="slds-form-element__control">
+                                    <template lwc:if={isLocked}>
+                                        <p class="slds-form-element__static">{q.savedAnswer}</p>
+                                    </template>
+                                    <template lwc:else>
+                                        <template lwc:if={q.isTextType}>
+                                            <input type={q.inputType} id={q.Id} class="slds-input" data-id={q.Id}
+                                                required={q.Required__c} placeholder={q.Question_Label__c}
+                                                onchange={handleChange} />
+                                        </template>
+                                        <template lwc:if={q.isTextAreaType}>
+                                            <textarea id={q.Id} class="slds-textarea" data-id={q.Id}
+                                                required={q.Required__c} placeholder={q.Question_Label__c}
+                                                onchange={handleChange} rows="3"></textarea>
+                                        </template>
+                                        <template lwc:if={q.isCheckboxType}>
+                                            <div class="slds-checkbox">
+                                                <input type="checkbox" id={q.Id} class="slds-checkbox__input"
+                                                    data-id={q.Id} onchange={handleCheckboxChange} />
+                                                <label class="slds-checkbox__label" for={q.Id}>
+                                                    <span class="slds-checkbox_faux"></span>
+                                                    <span class="slds-form-element__label">{q.Question_Label__c}</span>
+                                                </label>
+                                            </div>
+                                        </template>
+                                        <template lwc:if={q.isPicklistType}>
+                                            <lightning-combobox name={q.Id} data-id={q.Id} label=""
+                                                placeholder="-- Select --" options={q.picklistOptions}
+                                                required={q.Required__c} onchange={handleChange}>
+                                            </lightning-combobox>
+                                        </template>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <!-- CIFormP1label — after seq 36 (claims trigger), before claims table -->
+                            <template lwc:if={q.labelAfter_36}>
+                                <div key={q.labelKey}
+                                    class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.caiFormP1}</p>
+                                </div>
+                            </template>
+
+                            <!-- CAIFormP3label3 — after seq 67 (vehicles trigger), before vehicles table -->
+                            <template lwc:if={q.labelAfter_67}>
+                                <div key={q.labelKey}
+                                    class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.carFormP3_3}</p>
+                                </div>
+                            </template>
+
+                            <!-- CARFormP3Label6 — after seq 90 (vtwo trigger), before vtwo table -->
+                            <template lwc:if={q.labelAfter_90}>
+                                <div key={q.labelKey}
+                                    class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.carFormP3_6}</p>
+                                </div>
+                            </template>
+
+                            <!-- Inline table -->
+                            <div key={q.Id} class="slds-m-bottom_large slds-scrollable_x">
+                                <p class="slds-text-title slds-m-bottom_x-small">{q.tableDef.title}</p>
+                                <table
+                                    class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th scope="col" class="slds-text-title_caps" style="width:40px;">#</th>
+                                            <template for:each={q.tableDef.columns} for:item="col">
+                                                <th key={col.colKey} scope="col" class="slds-text-title_caps">
+                                                    {col.header}
+                                                </th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={q.tableDef.rows} for:item="row">
+                                            <tr key={row.rowKey}>
+                                                <td class="slds-text-color_weak">{row.rowNumber}</td>
+                                                <template for:each={row.cells} for:item="cell">
+                                                    <td key={cell.cellKey}>
+                                                        <template lwc:if={isLocked}>
+                                                            <template lwc:if={cell.isCurrency}>
+                                                                <p class="slds-form-element__static">$
+                                                                    {cell.savedAnswer}</p>
+                                                            </template>
+                                                            <template lwc:else>
+                                                                <p class="slds-form-element__static">{cell.savedAnswer}
+                                                                </p>
+                                                            </template>
+                                                        </template>
+                                                        <template lwc:else>
+                                                            <template lwc:if={cell.isCurrency}>
+                                                                <div
+                                                                    class="slds-form-element__control slds-input-has-fixed-addon">
+                                                                    <span class="slds-form-element__addon">$</span>
+                                                                    <input type="number" class="slds-input"
+                                                                        data-id={cell.questionId}
+                                                                        required={cell.required}
+                                                                        onchange={handleChange} />
+                                                                </div>
+                                                            </template>
+                                                            <template lwc:if={cell.isNotCurrency}>
+                                                                <input type={cell.inputType} class="slds-input"
+                                                                    data-id={cell.questionId} required={cell.required}
+                                                                    onchange={handleChange} />
+                                                            </template>
+                                                        </template>
+                                                    </td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </template>
+
+                        <!-- ═══════════════════════════════════════════
+                             STANDALONE LABEL BLOCKS
+                        ═══════════════════════════════════════════ -->
+
+                        <!-- ✅ CARFormP2Label — after seq 64 (last PART 2 question), before PART 3 header -->
+                        <div key={q.labelKey}>
+                            <template lwc:if={q.labelAfter_64}>
+                                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.carFormP2}</p>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- ✅ CARFormP3Label — after seq 65 (Contract Works / section header question), before seq 66 -->
+                        <!-- NOTE: seq 65 is in SECTION_MAP so this standalone block fires on the section header iteration -->
+                        <!-- We use labelAfter_65 which fires on seq 65 — rendered AFTER the section header block above -->
+                        <div key={q.labelKey}>
+                            <template lwc:if={q.labelAfter_65}>
+                                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.carFormP3}</p>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- ✅ CAIFormP3label2 — after seq 66 (Temp Buildings), before seq 67 vehicles trigger -->
+                        <div key={q.labelKey}>
+                            <template lwc:if={q.labelAfter_66}>
+                                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.carFormP3_2}</p>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- CARFormP3Label4 — after seq 87 -->
+                        <div key={q.labelKey}>
+                            <template lwc:if={q.labelBefore_87}>
+                                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.carFormP3_4}</p>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- CARFormP3Label5 — after seq 88 -->
+                        <div key={q.labelKey}>
+                            <template lwc:if={q.labelBefore_88}>
+                                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                                    <p class="slds-text-body_regular"
+                                        style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                        {label.carFormP3_5}</p>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- ═══════════════════════════════════════════
+                             SIGNATURE QUESTION BLOCK
+                        ═══════════════════════════════════════════ -->
+                        <!-- <template lwc:if={q.isSignatureType}>
+                            <div key={q.Id} class="slds-form-element slds-m-bottom_large">
+                                <label class="slds-form-element__label">
+                                    <template lwc:if={q.Required__c}>
+                                        <abbr class="slds-required" title="required">*</abbr>
+                                    </template>
+                                    {q.Question_Label__c}
+                                </label>
+                                <div class="slds-form-element__control slds-m-top_x-small">
+                                    <template lwc:if={isLocked}>
+                                        <template lwc:if={q.savedAnswer}>
+                                            <img src={q.savedAnswer}
+                                                 alt="Signature"
+                                                 style="border:1px solid #dddbda; border-radius:4px; max-width:400px; display:block;" />
+                                        </template>
+                                        <template lwc:else>
+                                            <p class="slds-form-element__static slds-text-color_weak">
+                                                No signature captured.
+                                            </p>
+                                        </template>
+                                    </template>
+        
+                                    <template lwc:else>
+                                        <div style="border:1px solid #dddbda; border-radius:4px; display:inline-block; background:#fff;">
+                                            <canvas
+                                                data-id={q.Id}
+                                                width="400"
+                                                height="150"
+                                                style="display:block; cursor:crosshair;"
+                                                onmousedown={handleSignatureBegin}
+                                                onmousemove={handleSignatureMove}
+                                                onmouseup={handleSignatureEnd}
+                                                onmouseleave={handleSignatureEnd}
+                                                ontouchstart={handleSignatureBegin}
+                                                ontouchmove={handleSignatureMove}
+                                                ontouchend={handleSignatureEnd}>
+                                            </canvas>
+                                        </div>
+                                        <div class="slds-m-top_x-small">
+                                            <lightning-button
+                                                label="Clear"
+                                                variant="neutral"
+                                                data-id={q.Id}
+                                                onclick={handleSignatureClear}
+                                                class="slds-m-right_x-small">
+                                            </lightning-button>
+                                            <lightning-button
+                                                label="Save Signature"
+                                                variant="brand"
+                                                data-id={q.Id}
+                                                onclick={handleSignatureSave}>
+                                            </lightning-button>
+                                        </div>
+                                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                            Draw your signature in the box above, then click Save Signature.
+                                        </p>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                      
+                 -->
+                        <!-- <template lwc:if={q.isSignatureType}>
+                            <div key={q.Id} class="slds-form-element slds-m-bottom_large">
+
+                                <label class="slds-form-element__label">
+                                    <template lwc:if={q.Required__c}>
+                                        <abbr class="slds-required" title="required">*</abbr>
+                                    </template>
+
+                                    {q.Question_Label__c}
+                                </label>
+
+                                <div class="slds-form-element__control slds-m-top_x-small"> -->
+
+                                    <!-- READ ONLY -->
+                                 
+
+                                        <!-- <template lwc:if={q.savedAnswer}>
+                                            <img src={q.savedAnswer} alt="Signature" style="border:1px solid #dddbda;
+                                                            border-radius:4px;
+                                                            max-width:400px;
+                                                            display:block;" />
+                                        </template>
+
+                                     -->
+
+                                    <!-- SALES AGENT USER -->
+                                  
+
+                                        <!-- <template lwc:if={q.savedAnswer}>
+                                            <img src={q.savedAnswer} alt="Signature" style="border:1px solid #dddbda;
+                               border-radius:4px;
+                               max-width:400px;
+                               display:block;" />
+                                        </template> -->
+
+                        
+
+                                    <!-- PUBLIC SITE USER
+                                    <div style="border:1px solid #dddbda;
+                                                        border-radius:4px;
+                                                        display:inline-block;
+                                                        background:#fff;">
+                                        <div class={canvasWrapperClass}>
+                                            <canvas data-id={q.Id} width="400" height="150"
+                                                style="display:block; cursor:crosshair;"
+                                                onmousedown={handleSignatureBegin} onmousemove={handleSignatureMove}
+                                                onmouseup={handleSignatureEnd} onmouseleave={handleSignatureEnd}
+                                                ontouchstart={handleSignatureBegin} ontouchmove={handleSignatureMove}
+                                                ontouchend={handleSignatureEnd}>
+                                            </canvas>
+                                        </div>
+                                    </div>
+                                    <template lwc:if={showEditableSignature}>
+
+
+                                        <div class="slds-m-top_x-small">
+
+                                            <lightning-button label="Clear" variant="neutral" data-id={q.Id}
+                                                onclick={handleSignatureClear} class="slds-m-right_x-small">
+                                            </lightning-button> -->
+
+                                            <!-- <lightning-button
+                        label="Save Signature"
+                        variant="brand"
+                        data-id={q.Id}
+                        onclick={handleSignatureSave}>
+                    </lightning-button> -->
+
+                                        <!-- </div>
+                                    </template>
+
+                                </div>
+                            </div>
+                        </template> -->
+<template lwc:if={q.isSignatureType}>
+    <div key={q.Id} class="slds-form-element slds-m-bottom_large">
+
+        <label class="slds-form-element__label">
+            <template lwc:if={q.Required__c}>
+                <abbr class="slds-required" title="required">*</abbr>
+            </template>
+
+            {q.Question_Label__c}
+        </label>
+
+        <div class="slds-form-element__control slds-m-top_x-small">
+
+            <!-- PUBLIC SITE USER -->
+            <template lwc:if={showEditableSignature}>
+
+                <div style="border:1px solid #dddbda;
+                            border-radius:4px;
+                            display:inline-block;
+                            background:#fff;">
+
+                    <div class={canvasWrapperClass}>
+
+                        <canvas
+                            data-id={q.Id}
+                            width="400"
+                            height="150"
+                            style="display:block; cursor:crosshair;"
+                            onmousedown={handleSignatureBegin}
+                            onmousemove={handleSignatureMove}
+                            onmouseup={handleSignatureEnd}
+                            onmouseleave={handleSignatureEnd}
+                            ontouchstart={handleSignatureBegin}
+                            ontouchmove={handleSignatureMove}
+                            ontouchend={handleSignatureEnd}>
+                        </canvas>
+
+                    </div>
+                </div>
+
+                <div class="slds-m-top_x-small">
+
+                    <lightning-button
+                        label="Clear"
+                        variant="neutral"
+                        data-id={q.Id}
+                        onclick={handleSignatureClear}
+                        class="slds-m-right_x-small">
+                    </lightning-button>
+
+                </div>
+
+            </template>
+
+            <!-- SALES AGENT -->
+            <template lwc:else>
+
+                <template lwc:if={q.savedAnswer}>
+
+                    <img
+                        src={q.savedAnswer}
+                        alt="Signature"
+                        style="border:1px solid #dddbda;
+                               border-radius:4px;
+                               max-width:400px;
+                               display:block;" />
+
+                </template>
+
+            </template>
+
+        </div>
+    </div>
+</template>
+            
+
+
+                        <!-- ═══════════════════════════════════════════
+                             NORMAL QUESTION BLOCK
+                        ═══════════════════════════════════════════ -->
+                        <template lwc:if={q.isNormalQuestion}>
+                            <div key={q.Id} class="slds-form-element slds-m-bottom_medium">
+                                <label class="slds-form-element__label" for={q.Id}>
+                                    <template lwc:if={q.Required__c}>
+                                        <abbr class="slds-required" title="required">*</abbr>
+                                    </template>
+                                    {q.Question_Label__c}
+                                </label>
+                                <div class="slds-form-element__control">
+                                    <template lwc:if={isLocked}>
+                                        <p class="slds-form-element__static">{q.savedAnswer}</p>
+                                    </template>
+                                    <template lwc:else>
+                                        <template lwc:if={q.isTextType}>
+                                            <input type={q.inputType} id={q.Id} class="slds-input" data-id={q.Id}
+                                                required={q.Required__c} placeholder={q.Question_Label__c}
+                                                onchange={handleChange} />
+                                        </template>
+                                        <template lwc:if={q.isTextAreaType}>
+                                            <textarea id={q.Id} class="slds-textarea" data-id={q.Id}
+                                                required={q.Required__c} placeholder={q.Question_Label__c}
+                                                onchange={handleChange} rows="3"></textarea>
+                                        </template>
+                                        <template lwc:if={q.isCheckboxType}>
+                                            <div class="slds-checkbox">
+                                                <input type="checkbox" id={q.Id} class="slds-checkbox__input"
+                                                    data-id={q.Id} onchange={handleCheckboxChange} />
+                                                <label class="slds-checkbox__label" for={q.Id}>
+                                                    <span class="slds-checkbox_faux"></span>
+                                                    <span class="slds-form-element__label">{q.Question_Label__c}</span>
+                                                </label>
+                                            </div>
+                                        </template>
+                                        <template lwc:if={q.isPicklistType}>
+                                            <lightning-combobox name={q.Id} data-id={q.Id} label=""
+                                                placeholder="-- Select --" options={q.picklistOptions}
+                                                required={q.Required__c} onchange={handleChange}>
+                                            </lightning-combobox>
+                                        </template>
+                                    </template>
+                                </div>
+                                <template lwc:if={q.Hidden__c}>
+                                    <template lwc:if={q.isNormalQuestion}>
+                                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                            <em>(Hidden field)</em>
+                                        </p>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+
+                    </template>
+                    <!-- END of for:each loop -->
+
+                    <!-- DeclarationLabel2 — outside loop, always after last question (seq 113) -->
+                    <template lwc:if={hasQuestions}>
+                        <div class="slds-box slds-box_x-small slds-theme_shade slds-m-top_small slds-m-bottom_medium">
+                            <p class="slds-text-body_regular"
+                                style="white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word;">
+                                {label.declarationL2}</p>
+                        </div>
+                    </template>
+
+                    <!-- No questions -->
+                    <template lwc:if={hasNoQuestions}>
+                        <div class="slds-illustration slds-illustration_small">
+                            <div class="slds-illustration__figure">
+                                <lightning-icon icon-name="utility:info" size="large"></lightning-icon>
+                            </div>
+                            <div class="slds-illustration__body">
+                                <p class="slds-text-heading_medium">No Questions Found</p>
+                                <p class="slds-text-body_regular">
+                                    No active proposal questions are configured for this Carrier / LOB combination.
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Submit -->
+                    <!-- <template lwc:if={hasQuestions}>
+                        
+                        <template lwc:if={isLocked}> -->
+                            <!-- No submit button when Approved -->
+                        <!-- </template>
+                        <template lwc:else>
+                            <div class="slds-m-top_large slds-grid slds-grid_align-end">
+                                <lightning-button variant="brand" label="Submit" onclick={handleSubmit}
+                                    disabled={isLoading}>
+                                </lightning-button>
+                            </div>
+                        </template>
+                    </template> -->
+
+                    <template lwc:if={hasQuestions}>
+
+    <template lwc:if={hideSubmitButton}>
+        <!-- Submit button hidden -->
+    </template>
+
+    <template lwc:else>
+
+        <div class="slds-m-top_large slds-grid slds-grid_align-end">
+
+            <lightning-button
+                variant="brand"
+                label="Submit"
+                onclick={handleSubmit}
+                disabled={isLoading}>
+            </lightning-button>
+
+        </div>
+
+    </template>
+
+</template>
+
+                    <template if:true={showToastMessage}>
+
+                   <div class={toastClass}>
+
+                    {toastMessage}
+
+                      </div>
+
+                    </template>
+
+                </div>
+            </lightning-card>
+
+        </div><!-- end pdf-root -->
+
+    </template>
+
+</template>

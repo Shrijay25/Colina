@@ -1,0 +1,55 @@
+.slds-scope .slds-m-bottom_medium, .slds-scope .slds-m-bottom--medium {
+     margin-bottom: auto; 
+}
+.question-Class{
+    background: #16325c;
+     color:#fff; 
+     font-weight:700;   
+     font-size:11px; 
+     padding:6px 18px; 
+     margin-right:12px; 
+     white-space:nowrap;
+}
+
+.preserveFormat {
+    white-space: pre-line;
+}
+.your-box-class {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    
+    white-space: normal;      /* allows wrapping */
+    word-wrap: break-word;    /* breaks long words */
+    overflow-wrap: break-word;
+    
+    overflow: visible;        /* ensure content is not hidden */
+}
+.signature-wrapper {
+    border: 1px solid #dddbda;
+    border-radius: 4px;
+    display: inline-block;
+    background: #fff;
+}
+
+.disabled-canvas {
+    opacity: 0.5;
+    pointer-events: none; /* 🚫 disables drawing */
+    filter: grayscale(100%);
+     background: #c51616;
+}
+
+.custom-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2e844a;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    z-index: 99999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}

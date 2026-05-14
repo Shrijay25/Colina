@@ -1,0 +1,201 @@
+<apex:page controller="CARInfoGatheringVFController"
+           renderAs="pdf"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false"
+           applyHtmlTag="false"
+           applyBodyTag="false">
+    
+    <html>
+        <head>
+            
+            <style>
+                
+                @page{
+                size:A4;
+                margin:18mm 12mm 18mm 12mm;
+                }
+                
+                body{
+                font-family:Arial;
+                font-size:11px;
+                }
+                
+                .outerWrapper{
+                background:#eaf3fb;
+                padding:14px;
+                border:2px solid #000;
+                }
+                
+                .whiteCard{
+                background:#ffffff;
+                border:1px solid #c9d9f5;
+                padding:16px;
+                }
+                
+                .sectionAvoid{
+                page-break-inside:avoid;
+                }
+                
+                .questionBlock{
+                page-break-inside:avoid;
+                margin-bottom:8px;
+                }
+                
+                .labelText{
+                font-weight:600;
+                color:#4d4d4d;
+                margin-top:14px;
+                margin-bottom:6px;
+                }
+                
+                .roundBox{
+                border:1px solid #6a6a6a;
+                background:#f4f4f4;
+                padding:8px 12px;
+                }
+                
+            </style>
+            
+        </head>
+        
+        <body>
+            
+            <div class="outerWrapper">
+                
+                <!-- HEADER -->
+                <table style="width:100%;
+                              background:#dce8f8;
+                              border:1px solid #9fbbe7;
+                              margin-bottom:14px;
+                              border-collapse:collapse;">
+                    
+                    <tr>
+                        
+                        <!-- LOGO -->
+                        <td style="width:180px;padding:8px;">
+                            <img src="{!URLFOR($Resource.ColinaLogo)}"
+                                 style="height:45px;"/>
+                        </td>
+                        
+                        <!-- TITLE -->
+                        <td style="text-align:center;
+                                   font-weight:bold;
+                                   font-size:16px;
+                                   color:#16365c;">
+                            CONTRACTORS ALL RISKS QUOTATION FORM
+                        </td>
+                        
+                        <!-- RIGHT SPACE -->
+                        <td style="width:180px;"></td>
+                        
+                    </tr>
+                    
+                </table>
+                
+                <div class="whiteCard">
+                    
+                    <!-- AGENT SECTION -->
+                    <div class="sectionAvoid"
+                         style="border:1px solid #000;
+                                padding:14px;
+                                margin-bottom:18px;">
+                        
+                        <div style="text-align:center;
+                                    font-weight:bold;
+                                    margin-bottom:14px;
+                                    font-size:14px;">
+                            TO BE FILLED BY AGENT
+                        </div>
+                        
+                        <table style="width:100%;
+                                      border-collapse:separate;
+                                      border-spacing:0 12px;">
+                            
+                            <apex:repeat value="{!agentRows}" var="row">
+                                
+                                <tr>
+                                    
+                                    <td style="width:25%;font-weight:bold;">
+                                        {!row.left.label}
+                                    </td>
+                                    
+                                    <td style="width:25%;">
+                                        <table style="width:100%;border-collapse:separate;">
+                                            <tr>
+                                                <td class="roundBox" style="border-radius:14px;">
+                                                    {!IF(row.left.isBoolean,
+                                                    IF(row.left.answer='true','Yes','No'),
+                                                    row.left.answer)}
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    
+                                    <td style="width:25%;font-weight:bold;padding-left:14px;">
+                                        <apex:outputText value="{!row.right.label}"
+                                                         rendered="{!NOT(ISNULL(row.right))}"/>
+                                    </td>
+                                    
+                                    <td style="width:25%;">
+                                        <table style="width:100%;border-collapse:separate;">
+                                            <tr>
+                                                <td class="roundBox" style="border-radius:14px;">
+                                                    <apex:outputText value="{!IF(row.right.isBoolean,
+                                                                            IF(row.right.answer='true','Yes','No'),
+                                                                            row.right.answer)}"
+                                                                     rendered="{!NOT(ISNULL(row.right))}"/>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    
+                                </tr>
+                                
+                            </apex:repeat>
+                            
+                        </table>
+                        
+                    </div>
+                    
+                    <!-- QUESTIONS -->
+                    <div class="sectionAvoid"
+                         style="border:1px solid #cfd8e3;
+                                padding:16px;">
+                        
+                        <apex:repeat value="{!normalQuestions}" var="q">
+                            
+                            <apex:outputPanel rendered="{!q.showField}">
+                                
+                                <div class="questionBlock">
+                                    
+                                    <div class="labelText">
+                                        {!q.label}
+                                    </div>
+                                    
+                                    <table style="width:100%;border-collapse:separate;">
+                                        <tr>
+                                            <td class="roundBox" style="border-radius:16px;">
+                                                {!IF(q.isBoolean,
+                                                IF(q.answer='true','Yes','No'),
+                                                q.answer)}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    
+                                </div>
+                                
+                            </apex:outputPanel>
+                            
+                        </apex:repeat>
+                        
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+        </body>
+    </html>
+    
+</apex:page>
